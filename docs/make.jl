@@ -20,6 +20,7 @@ end
 
 # And then we create "/src/index.md":
 open(dirname(@__FILE__) * "/src/index.md", "w") do io
+    write(io, "```@meta\nEditURL = \"../../README.md\"\n```\n\n")
     write(io, readme)
     write(io, "\n")
     write(io, index_base)
@@ -32,7 +33,7 @@ makedocs(;
     sitename = "ArguMend.jl",
     format = Documenter.HTML(;
         prettyurls = get(ENV, "CI", "false") == "true",
-        canonical = "https://astroautomata.com/ArguMend.jl",
+        canonical = "https://astroautomata.com/ArguMend.jl/stable",
         edit_link = "master",
         assets = String[],
     ),
